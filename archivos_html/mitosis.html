@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Mitosis - Proyecto Científico Matemático (LHS)</title>
+    <style>
+        /* --- ESTILOS BASE E IDENTIDAD VISUAL --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f6;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        /* Header con degradado lineal institucional */
+        header {
+            background: linear-gradient(135deg, #5b2c6f 0%, #239b56 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Barra de navegación */
+        nav {
+            background-color: #34495e;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: block;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background-color: #455a64;
+        }
+
+        nav a.active {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        /* Contenedor Principal */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Cajas de Bloques de Contenido */
+        .content-box {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+            border-top: 4px solid #5b2c6f;
+        }
+
+        .content-box h2 {
+            color: #5b2c6f;
+            border-left: 5px solid #27ae60;
+            padding-left: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .intro-inner-content {
+            background-color: #f8f9f9;
+            border: 1px solid #e5e8e8;
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+        }
+
+        .intro-inner-content ul {
+            margin-left: 25px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* --- CONTROL DE IMAGEN PRINCIPAL (ARRIBA) --- */
+        .intro-img-container {
+            width: 100%;
+            max-width: 600px; /* Evita que sea gigante */
+            margin: 0 auto;
+        }
+
+        .intro-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* --- MAPA MENTAL INTERACTIVO (WIRE-GRID) --- */
+        .mapa-mental-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .mapa-mental-section h2 {
+            color: #5b2c6f;
+            border-left: 5px solid #27ae60;
+            padding-left: 10px;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            text-align: left;
+        }
+
+        .mapa-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            align-items: center;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .nodo-info {
+            background-color: #5b2c6f;
+            color: white;
+            padding: 1.2rem;
+            border-radius: 8px;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nodo-info h3 {
+            color: #27ae60;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .nodo-info p {
+            font-size: 0.85rem;
+            margin: 0;
+            text-align: justify;
+        }
+
+        /* Círculos del mapa mental adaptados para fotos reales */
+        .nodo-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background-color: #e5e8e8;
+            border: 3px solid #239b56;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .nodo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Recorta la foto perfectamente en círculo sin deformarla */
+        }
+
+        /* --- SECCIÓN: CIENCIA ACTUAL E HISTORIA (POP-UPS) --- */
+        .ciencia-actual-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .circulo-interactivo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .circulo-interactivo:hover {
+            transform: scale(1.08);
+        }
+
+        .circulo-interactivo .boton-circulo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #e5e8e8;
+            border: 4px solid #27ae60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .circulo-interactivo .boton-circulo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ajusta tus fotos descargadas al círculo inferior */
+        }
+
+        .circulo-interactivo p {
+            margin-top: 0.8rem;
+            font-weight: bold;
+            color: #34495e;
+            font-size: 1rem;
+        }
+
+        /* --- ESTILOS DE LAS VENTANAS EMERGENTES (MODALES) --- */
+        .modal-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-bg.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            border-top: 6px solid #239b56;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-bg.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-content h3 {
+            color: #5b2c6f;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #f4f6f6;
+            padding-bottom: 8px;
+        }
+
+        .modal-content p {
+            font-size: 0.95rem;
+            color: #34495e;
+            text-align: justify;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-btn {
+            background-color: #5b2c6f;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            float: right;
+            transition: background 0.2s;
+        }
+
+        .close-btn:hover {
+            background-color: #4a235a;
+        }
+
+        .mapa-footer-text {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7f8c8d;
+        }
+
+        .autor-credito {
+            background-color: #ebf5fb;
+            border-left: 5px solid #2980b9;
+            padding: 1rem;
+            margin-top: 3rem;
+            border-radius: 4px;
+            font-style: italic;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- COORDINADAS GRID WIREFRAME (PC) --- */
+        @media (min-width: 1025px) {
+            .pos-img1 { grid-column: 1; grid-row: 1; }
+            .pos-info1 { grid-column: 2; grid-row: 1; }
+            .pos-info2 { grid-column: 3; grid-row: 1; }
+            .pos-img2 { grid-column: 4; grid-row: 1; }
+
+            .pos-info3 { grid-column: 1; grid-row: 2; }
+            .pos-img-central { grid-column: 2 / 4; grid-row: 2; width: 150px; height: 150px; }
+            .pos-info4 { grid-column: 4; grid-row: 2; }
+
+            .pos-img3 { grid-column: 1; grid-row: 3; }
+            .pos-info5 { grid-column: 2 / 4; grid-row: 3; max-width: 500px; justify-self: center; width: 100%; }
+            .pos-img4 { grid-column: 4; grid-row: 3; }
+        }
+
+        /* RESPONSIVE TABLETS Y CELULARES */
+        @media (max-width: 1024px) {
+            .mapa-grid { grid-template-columns: repeat(2, 1fr); }
+            .pos-img-central, .pos-info5 { grid-column: span 2; }
+            .ciencia-actual-container { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            nav ul { flex-direction: column; }
+            nav a { padding: 10px; border-bottom: 1px solid #455a64; }
+            .mapa-grid { grid-template-columns: 1fr; padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Colegio Maria Alvarado</h1>
+        <p>Lima High School | Curso: Proyecto Científico Matemático</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ciclocelular.html">Ciclo Celular</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-curret="page" href="mitosis.html">Mitosis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="metabolismo.html">Metabolismo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="respiracionanaerobica">Respiracion Anaeróbica</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="respiracionaerobica.html">Repiracion Aeróbica</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fotosintesis.html">Fotosíntesis</a>
+        </ul>
+    </nav>
+
+    <main>
+        
+        <section class="content-box">
+            <h2>Información Relevante: Importancia y Control de la Mitosis</h2>
+            <div class="intro-inner-content">
+                <p>La mitosis no es solo un proceso de copia celular; es el mecanismo de precisión que sostiene la estabilidad de la vida pluricelular. A continuación, se detallan los datos científicos y médicos más relevantes sobre este proceso:</p>
+                <ul>
+                    <li><strong>Clonación y Crecimiento Homogéneo:</strong> Al transferir copias idénticas del ADN, la mitosis permite que todas las células de un órgano realicen exactamente la misma función metabólica especializada.</li>
+                    <li><strong>Regeneración Tisular de Alta Velocidad:</strong> Es el proceso que permite curar heridas epidérmicas o regenerar constantemente las células sanguíneas (eritrocitos) que el cuerpo pierde diariamente.</li>
+                    <li><strong>Relación con el Cáncer y la Medicina:</strong> Cuando los genes encargados de regular los "puntos de control" mitóticos sufren mutaciones, las células comienzan a dividirse de manera descontrolada. Esto da origen a los tumores, razón por la cual la quimioterapia moderna se enfoca en bloquear el huso mitótico durante la metafase.</li>
+                </ul>
+            </div>
+
+            <div class="intro-img-container">
+                <img src="imagenes/mitosis.png" alt="Esquema Mitosis">
+            </div>
+        </section>
+
+        <section class="mapa-mental-section">
+            <h2>Mapa Mental Interactivo: Fases y Proceso</h2>
+            
+            <div class="mapa-grid">
+                <div class="nodo-img pos-img1"><img src="imagenes/profase.png" alt="Profase"></div>
+                <div class="nodo-info pos-info1">
+                    <h3>1. Profase</h3>
+                    <p>La cromatina se compacta en cromosomas visibles. Los centríolos viajan a extremos opuestos y la membrana nuclear empieza a desaparecer.</p>
+                </div>
+                <div class="nodo-info pos-info2">
+                    <h3>2. Metafase</h3>
+                    <p>Los cromosomas se alinean de forma exacta en el centro de la célula (placa ecuatorial), enganchados firmemente a las fibras del huso mitótico.</p>
+                </div>
+                <div class="nodo-img pos-img2"><img src="imagenes/metafase.png" alt="Metafase"></div>
+
+                <div class="nodo-info pos-info3">
+                    <h3>3. Anafase</h3>
+                    <p>Las cromátidas hermanas se separan de manera idéntica y son arrastradas simétricamente hacia los polos opuestos de la célula.</p>
+                </div>
+                <div class="nodo-img pos-img-central"><img src="imagenes/anafase.png" alt="Mitosis Central"></div>
+                <div class="nodo-info pos-info4">
+                    <h3>4. Telofase</h3>
+                    <p>Los cromosomas llegan a los extremos celulares y comienzan a descondensarse. Se vuelven a formar los dos nuevos núcleos estables.</p>
+                </div>
+
+                <div class="nodo-img pos-img3"><img src="imagenes/telofase.png" alt="Citocinesis"></div>
+                <div class="nodo-info pos-info5">
+                    <h3>5. Citocinesis</h3>
+                    <p>División física del citoplasma. Un anillo contráctil corta la membrana por el centro, completando la creación de las dos células hijas independientes.</p>
+                </div>
+                <div class="nodo-img pos-img4"><img src="imagenes/citocinesis.png" alt="Células Hijas"></div>
+            </div>
+            <div class="mapa-footer-text">Mapa Mental Interactivo</div>
+        </section>
+
+        <section class="content-box">
+            <h2>Ciencia Actual e Historia Científica</h2>
+            <p>Haz clic sobre cualquiera de los círculos interactivos para descubrir los descubrimientos revolucionarios y cómo aplicamos el estudio de la mitosis hoy en día:</p>
+            
+            <div class="ciencia-actual-container">
+                <div class="circulo-interactivo" onclick="openModal('modal-descubridor')">
+                    <div class="boton-circulo"><img src="imagenes/flemming.png" alt="Walther Flemming"></div>
+                    <p>El Descubridor</p>
+                </div>
+
+                <div class="circulo-interactivo" onclick="openModal('modal-medicina')">
+                    <div class="boton-circulo"><img src="imagenes/quimioterapia.jpg" alt="Quimioterapia"></div>
+                    <p>Medicina Moderna</p>
+                </div>
+
+                <div class="circulo-interactivo" onclick="openModal('modal-ingenieria')">
+                    <div class="boton-circulo"><img src="imagenes/tejidos.jpg" alt="Células Madre"></div>
+                    <p>Ingeniería de Tejidos</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="autor-credito">
+            <p>Página desarrollada por: <strong>Kim Wu</strong></p>
+        </section>
+    </main>
+
+    <div id="modal-descubridor" class="modal-bg" onclick="closeModalOnBg(event, 'modal-descubridor')">
+        <div class="modal-content">
+            <h3>Walther Flemming (1882)</h3>
+            <p>Walther Flemming fue el anatomista alemán que descubrió y acuñó el término "Mitosis" (proveniente del griego mitos, que significa hilo), debido al aspecto filamentoso que tomaba el ADN cromosómico. Utilizando tintes de anilina, pudo ilustrar detalladamente la separación de los cromosomas por primera vez en la historia de la biología celular.</p>
+            <button class="close-btn" onclick="closeModal('modal-descubridor')">Cerrar</button>
+        </div>
+    </div>
+
+    <div id="modal-medicina" class="modal-bg" onclick="closeModalOnBg(event, 'modal-medicina')">
+        <div class="modal-content">
+            <h3>Oncología y Quimioterapia</h3>
+            <p>En la ciencia actual, el entendimiento profundo de la mitosis salva vidas. Fármacos oncológicos modernos como el Paclitaxel actúan fijando los microtúbulos del huso acromático. Al congelar esta fase, la célula cancerígena es incapaz de completar la metafase/anafase y se autodestruye, deteniendo la propagación de tumores malignos.</p>
+            <button class="close-btn" onclick="closeModal('modal-medicina')">Cerrar</button>
+        </div>
+    </div>
+
+    <div id="modal-ingenieria" class="modal-bg" onclick="closeModalOnBg(event, 'modal-ingenieria')">
+        <div class="modal-content">
+            <h3>Ingeniería de Tejidos en 2026</h3>
+            <p>Utilizando bioimpresoras 3D y estimuladores bioquímicos, los científicos actuales controlan las tasas mitóticas de células madre para cultivar tejidos orgánicos artificiales en laboratorios. Esto abre las puertas a la creación biotecnológica de injertos de piel personalizados para quemaduras y futuros trasplantes de órganos sin riesgo de rechazo inmunológico.</p>
+            <button class="close-btn" onclick="closeModal('modal-ingenieria')">Cerrar</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Colegio Maria Alvarado (Lima High School). Todos los derechos reservados.</p>
+        <p>Curso: Proyecto Científico Matemático - Trabajo Escolar Colaborativo</p>
+    </footer>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('show');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        function closeModalOnBg(event, modalId) {
+            if (event.target === document.getElementById(modalId)) {
+                closeModal(modalId);
+            }
+        }
+    </script>
+</body>
+</html>

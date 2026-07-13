@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciclo Celular - Proyecto Científico Matemático (LHS)</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --violeta-principal: #5b2c6f;
+            --verde-principal: #239b56;
+            --verde-acento: #27ae60;
+            --gris-fondo: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--gris-fondo);
+            color: #333;
+        }
+
+        /* Header Institucional con el Degradado Solicitado */
+        header.institucional-header {
+            background: linear-gradient(135deg, var(--violeta-principal) 0%, var(--verde-principal) 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--verde-acento);
+        }
+
+        header.institucional-header h1 {
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Barra de Navegación */
+        .navbar-custom {
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .navbar-custom .nav-link {
+            color: #555;
+            font-weight: 500;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: var(--violeta-principal);
+        }
+
+        /* Clase Active movida al tema de Adriana (Resaltado en Verde) */
+        .navbar-custom .nav-link.active {
+            color: white !important;
+            background-color: var(--verde-principal);
+            border-radius: 4px;
+        }
+
+        /* Estilos de Contenido Escaneable (Secciones h2) */
+        main h2.section-title {
+            color: var(--violeta-principal);
+            border-left: 5px solid var(--verde-acento);
+            padding-left: 12px;
+            margin-top: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .card-concepto {
+            border: none;
+            border-top: 4px solid var(--violeta-principal);
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .card-concepto:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Créditos de Autoría */
+        .autor-badge {
+            background-color: #ede7f6;
+            border-left: 4px solid var(--violeta-principal);
+            color: #4a148c;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 3rem;
+        }
+
+        /* Footer Institucional */
+        footer.institucional-footer {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem 1rem;
+            font-size: 0.9rem;
+            border-top: 4px solid var(--violeta-principal);
+        }
+
+        /* ==========================================
+           SISTEMA RESPONSIVE WEB DESIGN (MEDIA QUERIES)
+           ========================================== */
+        
+        /* Celulares y dispositivos pequeños */
+        @media (max-width: 576px) {
+            header.institucional-header { padding: 1.5rem 0.5rem; }
+            header.institucional-header h1 { font-size: 1.6rem; }
+            main h2.section-title { font-size: 1.4rem; }
+        }
+
+        /* Tablets y Medianos */
+        @media (min-width: 577px) and (max-width: 992px) {
+            header.institucional-header h1 { font-size: 2.2rem; }
+        }
+
+        /* Pantallas de PC y Laptops grandes */
+        @media (min-width: 993px) and (max-width: 1400px) {
+            .container { max-width: 1140px; }
+        }
+
+        /* Televisores y pantallas gigantes (Ultra-wide / 4K) */
+        @media (min-width: 1401px) {
+            .container { max-width: 1440px; }
+            body { font-size: 1.15rem; }
+            header.institucional-header { padding: 3.5rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="institucional-header">
+        <div class="container">
+            <h1>Colegio Maria Alvarado</h1>
+            <p class="lead mb-0">Lima High School — Proyecto Científico Matemático</p>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <button class="navbar-toggler" type="text-brand" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav gap-2 text-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-curret="page" href="ciclocelular.html">Ciclo Celular</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mitosis.html">Mitosis</a>
+                    </li>
+                    <li class="nav-item">
+                       <a class="nav-link" href="metabolismo.html">Metabolismo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="respiracionanaerobica">Respiracion Anaeróbica</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="respiracionaerobica.html">Repiracion Aeróbica</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fotosintesis.html">Fotosíntesis</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-7">
+                <h2 class="section-title">¿Qué es el Ciclo Celular?</h2>
+                <p class="lead text-secondary">
+                    El ciclo celular es el ciclo de vida de una célula. Es una secuencia ordenada de eventos de crecimiento y división que permite a una célula madre dar origen a dos células hijas idénticas.
+                </p>
+                <p>
+                    Este proceso es fundamental para los seres vivos, ya que garantiza la reproducción celular, el crecimiento de los organismos pluricelulares y la regeneración de tejidos dañados.
+                </p>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div class="p-5 bg-light border border-dashed rounded text-muted">
+                    <img src="imagenes/ciclo_celular_general.png">
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Etapas Principales: Interfase y Fase M</h2>
+        <p class="mb-4">El ciclo se divide rigurosamente en dos etapas críticas controladas matemáticamente por puntos de verificación químicos:</p>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card card-concepto h-100 p-4">
+                    <h3 class="h4 text-success mb-3">1. La Interfase</h3>
+                    <p>Es el periodo de preparación y la etapa más larga del ciclo (ocupa cerca del 90% del tiempo total). Aquí la célula no se está dividiendo, sino que crece y duplica su material genético.</p>
+                    
+                    <ul class="ps-3 text-secondary">
+                        <li class="mb-2"><strong>Fase G1 (Growth 1):</strong> Crecimiento celular inicial y síntesis de proteínas y organelos.</li>
+                        <li class="mb-2"><strong>Fase S (Synthesis):</strong> Replicación exacta del ADN. Cada cromosoma se duplica.</li>
+                        <li class="mb-2"><strong>Fase G2 (Growth 2):</strong> Crecimiento final y preparación estructural para la división.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card card-concepto h-100 p-4" style="border-top-color: var(--verde-principal);">
+                    <h3 class="h4 text-purple mb-3" style="color: var(--violeta-principal);">2. La Fase M</h3>
+                    <p>Es la etapa de división celular activa, donde el material previamente duplicado se reparte de forma equitativa.</p>
+                    
+                    <ul class="ps-3 text-secondary">
+                        <li class="mb-2"><strong>Mitosis:</strong> División ordenada del núcleo celular (reparto de cromosomas).</li>
+                        <li class="mb-2"><strong>Citocinesis:</strong> División física del citoplasma que separa por completo a las dos nuevas células hijas.</li>
+                    </ul>
+                    
+                    <div class="p-3 bg-light border border-dashed rounded text-muted text-center mt-auto">
+                         <img src="imagenes/interfase_vs_faseM.png">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="p-4 rounded" style="background-color: #f3e5f5; border-right: 4px solid var(--verde-principal);">
+                    <h4 class="h5" style="color: var(--violeta-principal);">El Enfoque Científico-Matemático</h4>
+                    <p class="mb-0 text-dark">
+                        La duración del ciclo celular varía según el tipo de célula. Por ejemplo, una célula de piel humana tarda aproximadamente 24 horas en dividirse, mientras que una célula embrionaria lo hace en pocos minutos. El control del ciclo se gestiona mediante cinasas dependientes de ciclinas (CDK), regulando con precisión matemática que ninguna fase comience antes de que termine la anterior. El fallo en estos tiempos y regulaciones genera mutaciones o divisiones descontroladas (cáncer).
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="autor-badge d-flex align-items-center justify-content-between flex-wrap g-3">
+            <div>
+                <p class="mb-1 fw-bold">Proyecto Colaborativo de Ciencias</p>
+                <p class="mb-0 text-muted">Diseñado cumpliendo los estándares institucionales de accesibilidad web.</p>
+            </div>
+            <div class="text-md-end mt-2 mt-md-0">
+                <span class="badge bg-purple p-2 text-white" style="background-color: var(--violeta-principal);">
+                    Página desarrollada por: <strong>Adriana Cutipé</strong>
+                </span>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="institucional-footer text-center">
+        <div class="container">
+            <p class="mb-1">© 2026 Colegio Maria Alvarado (Lima High School). Todos los derechos reservados.</p>
+            <p class="mb-0 text-muted" style="font-size: 0.8rem;">Lima, Perú — Curso: Proyecto Científico Matemático</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

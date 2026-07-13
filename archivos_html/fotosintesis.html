@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotosíntesis - Proyecto Científico Matemático | Colegio Maria Alvarado</title>
+    <style>
+        /* === VARIABLES DE COLOR (Biología Celular) === */
+        :root {
+            --violeta-bg: #5b2c6f;
+            --verde-bg: #239b56;
+            --verde-acento: #27ae60;
+            --texto-oscuro: #2c3e50;
+            --texto-claro: #ecf0f1;
+            --fondo-pagina: #f8f9fa;
+            --gris-contenedor: #f2f4f4;
+        }
+
+        /* === ESTILOS BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--fondo-pagina);
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+        }
+
+        /* === CABECERA E IDENTIDAD === */
+        header {
+            background: linear-gradient(135deg, var(--violeta-bg) 0%, var(--verde-bg) 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* === NAVEGACIÓN === */
+        nav {
+            background-color: #34495e;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            display: block;
+            color: var(--texto-claro);
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        nav ul li a:hover { background-color: var(--violeta-bg); }
+        nav ul li a.active { background-color: var(--verde-acento); color: white; }
+
+        /* === CONTENIDO PRINCIPAL === */
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        h2 {
+            color: var(--violeta-bg);
+            border-left: 5px solid var(--verde-acento);
+            padding-left: 15px;
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+
+        p { text-align: justify; margin-bottom: 1rem; }
+
+        /* FILA 1: Círculo principal e Introducción */
+        .intro-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .circle-main-container {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto;
+            border: 6px solid var(--verde-acento);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            background-color: #ffffff;
+        }
+
+        /* Mantiene la primera imagen alejada para ver todo el esquema sin recortes */
+        .circle-main-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .intro-text-box {
+            background-color: var(--gris-contenedor);
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--violeta-bg);
+        }
+
+        /* FILA 2: Banner de la ecuación */
+        .slide-banner {
+            background: linear-gradient(135deg, #eafaf1 0%, #d5f5e3 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--verde-acento);
+        }
+
+        .formula {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            display: inline-block;
+            font-weight: bold;
+            color: var(--verde-bg);
+            margin-top: 1rem;
+            font-size: 1.3rem;
+            border: 2px dashed var(--verde-acento);
+        }
+
+        /* FILA 3: Dos Columnas */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        .video-column {
+            background-color: var(--gris-contenedor);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 6px;
+            background-color: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; border: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            font-size: 0.9rem;
+        }
+
+        th, td { border: 1px solid #bdc3c7; padding: 0.75rem; text-align: left; }
+        th { background-color: var(--verde-bg); color: white; }
+
+        /* Columna Derecha: Matriz de 4 Círculos */
+        .circles-matrix {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            justify-items: center;
+            align-items: center;
+        }
+
+        .matrix-circle {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .matrix-circle.data-circle {
+            background-color: #ebdef0;
+            border: 3px solid var(--violeta-bg);
+            cursor: pointer;
+        }
+
+        .matrix-circle.data-circle:hover { transform: scale(1.08); background-color: #f4ecf7; }
+        .matrix-circle.data-circle strong { color: var(--violeta-bg); margin-bottom: 0.3rem; }
+
+        .matrix-circle.img-circle { border: 3px solid var(--verde-acento); padding: 0; }
+        .matrix-circle.img-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Contenedor de beneficios de la fotosíntesis */
+        .extra-info-cube {
+            background-color: #f4fcf8;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 2px solid var(--verde-acento);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            box-shadow: 0 4px 10px rgba(35, 155, 86, 0.1);
+        }
+
+        .cube-title {
+            color: var(--verde-bg);
+            font-weight: bold;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #d5f5e3;
+            padding-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .cube-content { font-size: 0.95rem; }
+
+        /* === MODALS === */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); z-index: 2000; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal.show { display: flex; opacity: 1; }
+        .modal-content {
+            background-color: white; padding: 2rem; border-radius: 12px; max-width: 500px; width: 90%;
+            position: relative; animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn { from { transform: translateY(-30px); } to { transform: translateY(0); } }
+        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.8rem; cursor: pointer; }
+        .modal-img { width: 100%; height: 200px; object-fit: cover; border-radius: 6px; margin-bottom: 1rem; }
+
+        /* === CRÉDITOS === */
+        .credito-desarrollador { margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #ecf0f1; text-align: right; font-style: italic; color: #7f8c8d; }
+        .credito-desarrollador strong { color: var(--violeta-bg); }
+
+        footer { background-color: #2c3e50; color: var(--texto-claro); text-align: center; padding: 1.5rem; margin-top: auto; }
+
+        /* === RESPONSIVE === */
+        @media screen and (min-width: 768px) {
+            .intro-row { grid-template-columns: 300px 1fr; }
+            .bottom-grid { grid-template-columns: 1.2fr 1fr; }
+            main { padding: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Proyecto Científico Matemático</h1>
+        <p>Colegio Maria Alvarado (Lima High School)</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ciclocelular.html">Ciclo Celular</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mitosis.html">Mitosis</a>
+                    </li>
+                    <li class="nav-item">
+                       <a class="nav-link" href="metabolismo.html">Metabolismo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="respiracionanaerobica">Respiracion Anaeróbica</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="respiracionaerobica.html">Repiracion Aeróbica</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-curret="page" href="fotosintesis.html">Fotosíntesis</a>
+                    </li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="intro-row">
+            <div class="circle-main-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrWzFtP5xBrBujE8-Fs2Vbj8FalRKfB-Y43g&s" alt="Esquema explicativo de la fotosíntesis">
+            </div>
+            <div class="intro-text-box">
+                <h2>¿Qué es la Fotosíntesis?</h2>
+                <p>La fotosíntesis es el proceso biológico fundamental mediante el cual los organismos autótrofos (plantas, algas y bacterias) capturan la energía de los fotones solares para convertir moléculas inorgánicas de bajo contenido energético en compuestos orgánicos de alta energía, principalmente glucosa.</p>
+                <p>Este proceso ocurre gracias a la <strong>clorofila</strong>, un pigmento especializado ubicado en los tilacoides que tiene la capacidad única de absorber longitudes de onda específicas del espectro electromagnético.</p>
+            </div>
+        </section>
+
+        <section class="slide-banner">
+            <h2>La Ecuación Química del Proceso</h2>
+            <p>La fotosíntesis es un balance matemático perfecto donde 6 moléculas de carbono y 6 de agua producen vida:</p>
+            <div class="formula">
+                6CO<sub>2</sub> + 6H<sub>2</sub>O + Luz &rarr; C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub>
+            </div>
+        </section>
+
+        <section class="bottom-grid">
+            <div class="video-column">
+                <h2>Video Educativo</h2>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/X2Z-0e5maKw?si=RlImBrWHfsydvoCe" title="YouTube video player" allowfullscreen></iframe>
+                </div>
+                <div class="video-info-box">
+                    <h2>Fases de Transformación</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fase Luminosa (Foto)</th>
+                                <th>Fase Oscura (Síntesis)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Transforma energía lumínica en ATP.</td>
+                                <td>Fija el Carbono para crear glucosa.</td>
+                            </tr>
+                            <tr>
+                                <td>Libera <strong>Oxígeno</strong> puro.</td>
+                                <td>Ocurre en el <strong>estroma</strong>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="circles-matrix">
+                <div class="matrix-circle img-circle">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLKiYhrDMuX2UnHy2gpSfTR1oHuT95sgIyMA&s" alt="Hojas verdes en primer plano">
+                </div>
+                <div class="matrix-circle data-circle" onclick="openModal('modalOxigeno')">
+                    <strong>Oxígeno Vital</strong>
+                    <p>¡Haz clic aquí!</p>
+                </div>
+                <div class="matrix-circle data-circle" onclick="openModal('modalCadena')">
+                    <strong>Ciclo de Energía</strong>
+                    <p>¡Haz clic aquí!</p>
+                </div>
+                <div class="matrix-circle img-circle">
+                    <img src="https://pixnio.com/free-images/2017/02/18/2017-02-18-10-28-22.jpg" alt="Bosque soleado">
+                </div>
+            </div>
+        </section>
+
+        <section class="extra-info-cube">
+            <div class="cube-title"> ¿En qué ayuda la Fotosíntesis a nuestro Planeta?</div>
+            <div class="cube-content">
+                <p>La fotosíntesis no es solo una reacción química escolar; es el sistema de soporte climático y ecológico más importante de la Tierra gracias a estos tres pilares fundamentales:</p>
+                <p>• <strong>Reducción del Efecto Invernadero:</strong> Los árboles y el fitoplancton actúan como "sumideros de carbono", absorbiendo toneladas de CO<sub>2</sub> de la atmósfera, ayudando directamente a mitigar el calentamiento global de origen matemático y contaminante.</p>
+                <p>• <strong>Purificación del Aire y Respiración:</strong> Al romper las moléculas de agua, libera el oxígeno puro necesario para que los seres humanos y el resto de animales podamos llevar a cabo la respiración celular diaria.</p>
+                <p>• <strong>Producción de Alimento Base:</strong> Al generar glucosa, las plantas fabrican sus propios frutos, madera y hojas. Esto sustenta a todos los animales herbívoros del ecosistema, iniciando la transferencia de energía biológica de la que también dependemos en nuestra alimentación.</p>
+            </div>
+        </section>
+
+        <div class="credito-desarrollador">
+            Página desarrollada por: <strong>Joaquín Lázaro</strong>
+        </div>
+    </main>
+
+    <div id="modalOxigeno" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modalOxigeno')">&times;</span>
+            <h3>Atmósfera y Oxígeno</h3>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLKiYhrDMuX2UnHy2gpSfTR1oHuT95sgIyMA&s" class="modal-img" alt="Hojas verdes">
+            <p>Aproximadamente el 50% al 80% del oxígeno de la Tierra es producido por el fitoplancton marino mediante la fotosíntesis. Sin este proceso matemático de intercambio gaseoso, la vida aeróbica sería imposible.</p>
+        </div>
+    </div>
+
+    <div id="modalCadena" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modalCadena')">&times;</span>
+            <h3>Productores Primarios</h3>
+            <img src="https://pixnio.com/free-images/2017/02/18/2017-02-18-10-28-22.jpg" class="modal-img" alt="Bosque soleado">
+            <p>En términos de flujo energético, las plantas son los "Productores Primarios". Ellas introducen la energía al sistema biológico que luego se distribuye en los niveles tróficos superiores (herbívoros y carnívoros).</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Colegio Maria Alvarado (Lima High School). Todos los derechos reservados.</p>
+        <p>Proyecto Científico Matemático - Trabajo Colaborativo</p>
+    </footer>
+
+    <script>
+        function openModal(id) { document.getElementById(id).classList.add('show'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+        window.onclick = function(e) { if (e.target.classList.contains('modal')) e.target.classList.remove('show'); }
+    </script>
+</body>
+</html>

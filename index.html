@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Científico Matemático - Ciclo Celular</title>
+    <style>
+        /* ==========================================================================
+           ESTILOS BASE Y RESPONSIVE (Paleta: Violeta/Cromosoma y Verde/Celular)
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #f7f5f8; /* Fondo sutil con un toque lila */
+        }
+
+        /* Encabezado adaptable */
+        header {
+            background: linear-gradient(135deg, #5b2c6f 0%, #239b56 100%); /* Degradado Violeta (Cromatina) a Verde (Célula/Cloroplasto) */
+            color: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        header h2 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Barra de Navegación Interactiva y Fluida */
+        nav {
+            background-color: #4a235a; /* Violeta oscuro profundo */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: #27ae60; /* Cambio a verde activo */
+            color: #ffffff;
+        }
+
+        /* Contenedor Principal adaptable a múltiples resoluciones */
+        main {
+            max-width: 1100px;
+            width: 90%;
+            margin: 30px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        section {
+            margin-bottom: 45px;
+            padding-bottom: 25px;
+        }
+
+        section:not(:last-child) {
+            border-bottom: 2px solid #f0edf2;
+        }
+
+        h2.section-title {
+            color: #5b2c6f;
+            margin-bottom: 20px;
+            font-size: 1.7rem;
+            border-left: 5px solid #27ae60;
+            padding-left: 12px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 1.05rem;
+            color: #34495e;
+        }
+
+        /* Tabla de Roles y Páginas - Estilo Limpio y Adaptable */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto; /* Permite scroll horizontal en celulares muy pequeños */
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #e8e3ed;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 500px; /* Evita que la tabla se colapse en pantallas chicas */
+        }
+
+        th, td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #e8e3ed;
+        }
+
+        th {
+            background-color: #5b2c6f;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcfbfe;
+        }
+
+        tr:hover {
+            background-color: #f4edf7;
+        }
+
+        .badge-tema {
+            background-color: #eafaf1;
+            color: #27ae60;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        /* Formulario Simple */
+        form {
+            background: #fbf9fc;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #ebdff2;
+            max-width: 600px;
+            margin: 20px auto 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #4a235a;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d2c5da;
+            border-radius: 6px;
+            font-size: 1rem;
+            color: #2c3e50;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #5b2c6f;
+            box-shadow: 0 0 5px rgba(91, 44, 111, 0.2);
+        }   
+
+        button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #219653;
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: #4a235a;
+            color: #ffffff;
+            margin-top: 60px;
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           MEDIA QUERIES (ADAPTACIÓN MULTIDISPOSITIVO: TV, PC, TABLET, CELULAR)
+           ========================================================================== */
+        
+        /* Monitores Grandes y Pantallas de TV (Resoluciones altas) */
+        @media (min-width: 1400px) {
+            header { padding: 60px 20px; }
+            header h1 { font-size: 3rem; }
+            main { max-width: 1300px; padding: 40px; }
+            nav ul li a { font-size: 1.1rem; padding: 18px 25px; }
+        }
+
+        /* Tablets y Pantallas Medianas (Ancho menor a 992px) */
+        @media (max-width: 992px) {
+            main { width: 95%; padding: 20px; }
+            header h1 { font-size: 2rem; }
+        }
+
+        /* Celulares modernos (Ancho menor a 768px) */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column; /* Menú en formato de lista vertical para celulares */
+            }
+            nav ul li {
+                width: 100%;
+            }
+            nav ul li a {
+                padding: 12px;
+                border-bottom: 1px solid #5b2c6f;
+            }
+            header h1 { font-size: 1.7rem; }
+            header h2 { font-size: 1.1rem; }
+            h2.section-title { font-size: 1.4rem; }
+            form { padding: 20px; }
+        }
+
+        /* Celulares Antiguos o Muy Pequeños (Ancho menor a 480px) */
+        @media (max-width: 480px) {
+            header { padding: 25px 10px; }
+            main { padding: 15px; margin: 15px auto; }
+            p { font-size: 0.95rem; text-align: left; }
+            th, td { padding: 10px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Colegio Maria Alvarado</h1>
+        <h2>Lima High School — Proyecto Científico Matemático</h2>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#" class="active">Inicio</a></li>
+            <li><a href="archivos_html/ciclocelular.html">Ciclo Celular</a></li>
+            <li><a href="archivos_html/mitosis.html">Mitosis</a></li>
+            <li><a href="archivos_html/metabolismo.html">Metabolismo</a></li>
+            <li><a href="archivos_html/respiracionanaerobica.html">Resp. Anaeróbica</a></li>
+            <li><a href="archivos_html/respiracionaerobica.html">Resp. Aeróbica</a></li>
+            <li><a href="archivos_html/fotosintesis.html">Fotosíntesis</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        
+        <section id="introduccion">
+            <h2 class="section-title">Presentación de la Plataforma</h2>
+            <p>Bienvenido a la página oficial de nuestro proyecto colaborativo enfocado en la comprensión integral de las funciones biológicas elementales de la célula. Este sitio web ha sido diseñado de manera estructurada bajo estándares HTML5 con el fin de servir como un índice o portal de acceso centralizado hacia las investigaciones individuales de nuestro equipo.</p>
+            <p>A través de la barra de menú superior, podrá acceder directamente a los módulos dinámicos donde se explican detalladamente la reproducción celular, los procesos metabólicos y los flujos de energía química indispensables para la vida orgánica.</p>
+        </section>
+
+        <section id="organizacion-equipo">
+            <h2 class="section-title">Organización y Roles de Trabajo</h2>
+            <p>Siguiendo fielmente las pautas de nuestro wireframe y planificación previa, los estudiantes de nuestro grupo han asumido la autoría completa de una sección del sitio, encargándose de la búsqueda de contenidos informativos, recopilación de recursos interactivos o imágenes bajo licencia de uso libre, y la programación de su respectivo documento:</p>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Estudiante / Integrante</th>
+                            <th>Página Web Asignada</th>
+                            <th>Enfoque Temático Principal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sergio Sáenz</strong></td>
+                            <td><span class="badge-tema">ciclo_celular.html</span></td>
+                            <td>Fases de preparación celular (G1, S, G2).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kim Wu</strong></td>
+                            <td><span class="badge-tema">mitosis.html</span></td>
+                            <td>Fases de división celular (Profase, Metafase, Anafase, Telofase).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Adriana Cutipé</strong></td>
+                            <td><span class="badge-tema">metabolismo.html</span></td>
+                            <td>Reacciones bioquímicas fundamentales (Anabolismo y Catabolismo).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Joaquin Lázaro</strong></td>
+                            <td><span class="badge-tema">respiracion_anaerobica.html</span></td>
+                            <td>Procesos de obtención energética en ausencia de oxígeno.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Almendra Sarmiento</strong></td>
+                            <td><span class="badge-tema">respiracion_aerobica.html</span></td>
+                            <td>Mecanismo celular dependiente de oxígeno y producción de ATP.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sergio Sáenz</strong> (Tema 6)</td>
+                            <td><span class="badge-tema">fotosintesis.html</span></td>
+                            <td>Conversión de energía lumínica en energía química celular.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <p><em>Nota técnica del grupo: La totalidad de los recursos digitales, archivos gráficos generados o validados, y hojas de estilo se encuentran respaldados en tiempo real dentro de nuestra carpeta del proyecto compartida en Google Drive.</em></p>
+        </section>
+
+        <section id="buzon-formulario">
+            <h2 class="section-title">Buzón de Consultas Escolares</h2>
+            <p>Si deseas hacernos una sugerencia sobre la interfaz, dejar tus dudas sobre el Proyecto Científico Matemático o enviar un comentario al equipo, por favor rellena los siguientes campos:</p>
+            
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="correo">Correo Electrónico:</label>
+                    <input type="email" id="correo" name="correo" placeholder="correo@estudiante.edu.pe" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mensaje">Consulta o Comentario:</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe aquí tus comentarios sobre la mitosis, metabolismo o fotosíntesis..." required></textarea>
+                </div>
+                
+                <button type="submit">Enviar al Equipo</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Colegio Maria Alvarado (Lima High School). Todos los derechos reservados.</p>
+        <p><small>Desarrollado bajo el enfoque de Responsive Web Design (RWD) e interfaces fluidas.</small></p>
+    </footer>
+
+</body>
+</html>

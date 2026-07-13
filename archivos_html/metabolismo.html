@@ -1,0 +1,399 @@
+Aquí tienes el código HTML intacto en su estructura, colores y estilos de maquetación, pero con una carga de información científica detallada, directa y precisa sobre el metabolismo celular, las rutas metabólicas y el ATP para enriquecer tu proyecto escolar:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metabolismo - Proyecto Científico Matemático</title>
+    <style>
+        /* =========================================
+           VARIABLES Y ESTILOS BASE
+           ========================================= */
+        :root {
+            --color-violeta: #5b2c6f;
+            --color-verde: #239b56;
+            --color-verde-claro: #27ae60;
+            --color-fondo: #f4f6f7;
+            --color-cajas: #e8ebed;
+            --color-texto: #333333;
+            --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           CABECERA Y NAVEGACIÓN
+           ========================================= */
+        header {
+            background: linear-gradient(135deg, var(--color-violeta) 0%, var(--color-verde) 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--color-verde-claro);
+        }
+
+        nav a.active {
+            background-color: var(--color-verde-claro);
+            border-bottom: 4px solid var(--color-violeta);
+        }
+
+        /* =========================================
+           DISEÑO DEL CONTENIDO PRINCIPAL (WIREFRAME)
+           ========================================= */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Grid general de 2 columnas */
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Títulos estandarizados */
+        h2 {
+            border-left: 5px solid var(--color-verde-claro);
+            padding-left: 10px;
+            margin-bottom: 1rem;
+            color: var(--color-violeta);
+        }
+
+        /* --- SECCIÓN SUPERIOR IZQUIERDA: VIDEO --- */
+        .video-box {
+            background-color: #aeb6bf; /* Color referencial del wireframe */
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100%;
+        }
+
+        .video-placeholder {
+            background-color: #d5d8dc;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #555;
+            border-radius: 4px;
+        }
+
+        .video-info {
+            background-color: transparent;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 15px;
+        }
+
+        /* --- SECCIÓN SUPERIOR DERECHA: CÍRCULO GRANDE --- */
+        .large-circle-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .large-circle {
+            background-color: #d2b4de; /* Tono violeta claro para encajar en paleta */
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* --- SECCIÓN INFERIOR IZQUIERDA: IMÁGENES Y BOTÓN --- */
+        .images-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .circle-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            justify-items: center;
+        }
+
+        .small-circle {
+            background-color: #a9dfbf; /* Tono verde claro */
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--color-violeta);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .small-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .external-link-btn {
+            background-color: #d5d8dc;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background 0.3s;
+            border-left: 5px solid var(--color-violeta);
+        }
+
+        .external-link-btn:hover {
+            background-color: #babbc0;
+        }
+
+        /* --- SECCIÓN INFERIOR DERECHA: CAJAS DE INFORMACIÓN --- */
+        .info-boxes-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-box {
+            background-color: #aeb6bf;
+            padding: 20px;
+            border-radius: 4px;
+        }
+
+        .info-box p {
+            background-color: rgba(255,255,255,0.5);
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        /* Listas y viñetas */
+        ul {
+            list-style-type: square;
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        /* Créditos de autora */
+        .author-credits {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background-color: var(--color-verde);
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* =========================================
+           PIE DE PÁGINA
+           ========================================= */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* =========================================
+           RESPONSIVE WEB DESIGN (MEDIA QUERIES)
+           ========================================= */
+        /* Pantallas medianas (Tablets) */
+        @media (max-width: 900px) {
+            .layout-grid {
+                grid-template-columns: 1fr; /* Pasa a 1 sola columna */
+            }
+            .large-circle {
+                max-width: 350px;
+            }
+        }
+
+        /* Pantallas pequeñas (Celulares) */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            .circle-grid {
+                grid-template-columns: 1fr; /* Círculos apilados en móvil */
+            }
+            .small-circle {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Metabolismo Celular</h1>
+    </header>
+
+    <nav>
+        <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                         <a class="nav-link" href="ciclocelular.html">Ciclo Celular</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mitosis.html">Mitosis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-curret="page" href="metabolismo.html">Metabolismo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="respiracionanaerobica">Respiracion Anaeróbica</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="respiracionaerobica.html">Repiracion Aeróbica</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fotosintesis.html">Fotosíntesis</a>
+                    </li>
+    </nav>
+
+    <main>
+        <div class="layout-grid">
+            <div class="video-box">
+                <div class="video-placeholder">
+                    VIDEO CORTO
+                </div>
+                <div class="video-info">
+                    <h2>¿Qué es el Metabolismo?</h2>
+                    <p>En este breve video se explica de forma sencilla cómo las células transforman los nutrientes de los alimentos en la energía necesaria (ATP) para realizar nuestras funciones vitales diarias, manteniendo la homeostasis y permitiendo el crecimiento.</p>
+                </div>
+            </div>
+
+            <div class="large-circle-container">
+                <div class="large-circle">
+                    <h2>Concepto Clave</h2>
+                    <p>El metabolismo es el conjunto de <strong>reacciones bioquímicas</strong> y procesos físico-químicos interconectados que ocurren en el citoplasma y los orgánulos de la célula. Estas complejas vías son catalizadas y reguladas con precisión por enzimas específicas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="layout-grid">
+            <div class="images-section">
+                <div class="circle-grid">
+                    <div class="small-circle">
+                        Molécula<br>de ATP
+                    </div>
+                    <div class="small-circle">
+                        Ruta de la<br>Glucólisis
+                    </div>
+                    <div class="small-circle">
+                        Ciclo de<br>Krebs
+                    </div>
+                    <div class="small-circle">
+                        Enzimas y<br>Sustratos
+                    </div>
+                </div>
+                
+                <a href="https://www.ncbi.nlm.nih.gov/" class="external-link-btn" target="_blank">
+                    REDIRECCIÓN A EVIDENCIAS / FUENTES EXTERNAS
+                </a>
+            </div>
+
+            <div class="info-boxes-section">
+                <div class="info-box">
+                    <h2>1. Catabolismo (Destrucción)</h2>
+                    <p>Es la fase degradativa de la célula, donde las moléculas orgánicas complejas ricos en energía se oxidan y transforman en productos de desecho más simples.</p>
+                    <ul>
+                        <li>Libera energía química que se almacena en forma de ATP (reacciones exergónicas).</li>
+                        <li>Ejemplos cruciales: Glucólisis (ruptura de la glucosa), ciclo de Krebs y la respiración celular en la mitocondria.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h2>2. Anabolismo (Construcción)</h2>
+                    <p>Es la fase biosintética o constructiva, donde la célula ensambla macromoléculas complejas a partir de precursores moleculares de menor tamaño.</p>
+                    <ul>
+                        <li>Requiere el consumo de energía química, utilizando el ATP generado en el catabolismo (reacciones endergónicas).</li>
+                        <li>Ejemplos cruciales: Síntesis de proteínas (traducción en ribosomas), replicación del ADN y la fotosíntesis.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h2>3. Balance Energético y Termodinamica</h2>
+                    <p>Las células siguen las leyes de la termodinámica. El acoplamiento energético asegura que la energía liberada sea aprovechada de inmediato.</p>
+                    <ul>
+                        <li>El ATP actúa como la "moneda energética" universal, transportando energía química hacia donde se requiera trabajo molecular.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="author-credits">
+            Página desarrollada por: Almendra Sarmiento
+        </div>
+    </main>
+
+    <footer>
+        <p>Colegio Maria Alvarado (Lima High School)</p>
+        <p>Proyecto Científico Matemático &copy; 2026</p>
+    </footer>
+
+</body>
+</html>
+
+```
